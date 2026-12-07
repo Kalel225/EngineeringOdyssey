@@ -1,24 +1,63 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", sans-serif;
-  --font-headline: "Plus Jakarta Sans", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
-  --font-body: "IBM Plex Sans", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+:root {
+  --bg-canvas: #121212;
+  --bg-surface: #181818;
+  --bg-elevated: #1e1e1e;
+  --ink-primary: #f2f2f0;
+  --ink-secondary: #a3a39e;
+  --ink-muted: #6e6e6a;
+  --border-hairline: rgba(242, 242, 240, 0.11);
+  --border-strong: rgba(242, 242, 240, 0.28);
+  --backdrop-scrim: rgba(8, 8, 8, 0.72);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background-color: #020307;
-    color: #e2e8f0;
-    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-radius: 0px;
+  }
+
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+    line-height: 1.55;
+  }
+
+  button,
+  a {
+    outline: none;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 1px solid var(--ink-primary);
+    outline-offset: 4px;
   }
 
   .tabular-nums {
@@ -26,72 +65,176 @@
   }
 }
 
-/* Observatory Precision Matte Surfaces (Zero backdrop-filter stall over WebGL) */
-.obsidian-glass {
-  background: linear-gradient(180deg, rgba(10, 15, 26, 0.92) 0%, rgba(6, 9, 17, 0.96) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+/* Hide scrollbars cleanly on horizontal mobile filter strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-.obsidian-glass-interactive {
-  background: linear-gradient(180deg, rgba(13, 19, 32, 0.92) 0%, rgba(7, 11, 20, 0.96) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.58),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-  transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.obsidian-glass-interactive:hover {
-  border-color: rgba(56, 189, 248, 0.48);
-  box-shadow:
-    0 16px 36px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+/* ============================================================================
+   RESPONSIVE EDITORIAL GALLERY GRID
+   - Desktop (>= 1024px): 12-column asymmetric monograph layout
+   - Tablet (640px - 1023px): 2-column gently staggered monograph grid
+   - Mobile (< 640px): 1-column airy vertical editorial rhythm
+   ============================================================================ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 40px;
+  row-gap: 110px;
+  align-items: start;
 }
 
-/* Clean Optical Typography Gradients */
-.text-gradient-metallic {
-  background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 70%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.gallery-slot-0 {
+  grid-column: 1 / span 6;
 }
 
-.text-gradient-cyan {
-  background: linear-gradient(135deg, #f8fafc 0%, #bae6fd 55%, #38bdf8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.gallery-slot-1 {
+  grid-column: 8 / span 5;
+  margin-top: 96px;
 }
 
-.text-gradient-solar {
-  background: linear-gradient(135deg, #fffbeb 0%, #fde68a 45%, #e5a93c 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.gallery-slot-2 {
+  grid-column: 2 / span 5;
+  margin-top: -16px;
 }
 
-/* Subtle Optical Telescope Vignette */
-.cinematic-vignette {
-  background: radial-gradient(
-    ellipse at center,
-    transparent 58%,
-    rgba(2, 3, 7, 0.42) 86%,
-    rgba(1, 2, 5, 0.84) 100%
-  );
+.gallery-slot-3 {
+  grid-column: 8 / span 5;
+  margin-top: 56px;
 }
 
-/* Precision Scrollbars */
+.gallery-piece {
+  transition: opacity 350ms var(--ease-editorial), transform 450ms var(--ease-editorial);
+}
+
+.gallery-visual-frame {
+  transition: transform 550ms var(--ease-editorial);
+}
+
+.inspect-badge {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 250ms var(--ease-editorial), transform 250ms var(--ease-editorial);
+}
+
+/* Hover-only interactions scoped to pointer devices so touch taps never get stuck */
+@media (hover: hover) and (pointer: fine) {
+  .gallery-grid.has-hover .gallery-piece {
+    opacity: 0.36;
+  }
+
+  .gallery-grid.has-hover .gallery-piece.is-hovered {
+    opacity: 1;
+  }
+
+  .gallery-piece:hover .gallery-visual-frame,
+  .gallery-piece:focus-visible .gallery-visual-frame {
+    transform: translateY(-3px);
+  }
+
+  .gallery-piece:hover .inspect-badge,
+  .gallery-piece:focus-visible .inspect-badge {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .index-row:hover .index-row-inner,
+  .index-row.is-highlighted .index-row-inner,
+  .index-row:focus-visible .index-row-inner {
+    transform: translateX(14px);
+  }
+}
+
+/* Tactile active press feedback on touch screens */
+@media (hover: none) {
+  .gallery-piece:active .gallery-visual-frame {
+    transform: scale(0.99);
+  }
+}
+
+/* Swiss Typographic Index row motion */
+.index-row-inner {
+  transition: transform 300ms var(--ease-editorial), color 250ms var(--ease-editorial);
+}
+
+/* Lateral Drawer transition */
+.drawer-backdrop {
+  background-color: var(--backdrop-scrim);
+  backdrop-filter: blur(4px);
+  transition: opacity 350ms var(--ease-editorial);
+}
+
+.drawer-panel {
+  transition: transform 450ms var(--ease-editorial);
+}
+
+/* Tablet breakpoint: curated 2-column staggered monograph layout */
+@media (max-width: 1023px) and (min-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 64px;
+  }
+
+  .gallery-slot-0,
+  .gallery-slot-2 {
+    grid-column: auto;
+    margin-top: 0px;
+  }
+
+  .gallery-slot-1,
+  .gallery-slot-3 {
+    grid-column: auto;
+    margin-top: 44px;
+  }
+}
+
+/* Mobile breakpoint: crisp single-column editorial rhythm */
+@media (max-width: 639px) {
+  .gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0px;
+    row-gap: 48px;
+  }
+
+  .gallery-slot-0,
+  .gallery-slot-1,
+  .gallery-slot-2,
+  .gallery-slot-3 {
+    grid-column: 1 / -1;
+    margin-top: 0px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle dark monograph scrollbars */
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
 }
+
 ::-webkit-scrollbar-track {
-  background: rgba(6, 9, 17, 0.7);
+  background: #121212;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.24);
-  border-radius: 9999px;
+  background: rgba(242, 242, 240, 0.16);
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.55);
+  background: rgba(242, 242, 240, 0.34);
 }

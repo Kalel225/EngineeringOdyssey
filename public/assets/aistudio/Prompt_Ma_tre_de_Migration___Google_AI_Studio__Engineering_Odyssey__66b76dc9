@@ -1,0 +1,142 @@
+﻿PROMPT MAÎTRE DE MIGRATION — ENGINEERING ODYSSEY (GOOGLE AI STUDIO)
+DOCUMENT DE TRANSMISSION TECHNIQUE ET INSTRUCTIONS DE DÉPLOIEMENT
+Section 1 : Mode d'emploi rapide
+Pour procéder à la refactorisation complète du portfolio et basculer vers le nouveau thème Galerie Monographique Aérée, suivre rigoureusement le protocole ci-dessous :
+
+
+1. Ouverture du projet existant
+Accéder à la console Google AI Studio et ouvrir le projet existant nommé Engineering Odyssey.
+2. Association des maquettes visuelles
+Dans la zone de saisie du prompt (ou section pièces jointes), importer les 3 images de référence disponibles dans le dossier MonPortfolio :
+   * 01-Maquette-Galerie-Monographique.jpg (Vue principale de la Galerie Asymétrique)
+   * 02-Maquette-Tiroir-Monographie.jpg (Vue du Tiroir Monographie ouvert avec volet technique)
+   * 03-Maquette-Index-Typographique.jpg (Vue de l'Index Typographique Suisse)
+   3. Verrouillage du schéma de design
+Joindre également le fichier design-tokens.json s'il est disponible localement. À défaut, le prompt maître ci-après contient l'ensemble des définitions strictes de tokens qui prévaudront lors de la génération.
+   4. Exécution et validation Qualité (QA)
+Copier l'intégralité du contenu de la Section 2 ci-dessous et le coller dans l'interface de Google AI Studio. Lancer la génération.
+Une fois la compilation terminée, effectuer le recette visuelle et fonctionnelle suivante :
+      * Tester la bascule instantanée entre la vue [ GALERIE ] et la vue [ INDEX ].
+      * Vérifier l'ouverture fluide des tiroirs latéraux ([ PROFIL ], [ CONTACT ] et Monographies).
+      * Tester la résolution directe des ancres URL deep-linking dans le navigateur : #ouest-dynamics, #lign, #kloset, #od-01.
+
+
+________________
+
+
+Section 2 : Prompt Maître de Migration (à copier-coller intégralement)
+MISSION : REFACTORISATION COMPLÈTE DU THÈME — ENGINEERING ODYSSEY
+DE : Interface 3D "Système Solaire" -> VERS : "Galerie Monographique Aérée"
+1. CONTEXTE & RÈGLE DE PRÉSERVATION (CRITIQUE)
+Tu interviens sur mon projet existant "Engineering Odyssey" qui utilise actuellement un thème spatial / système solaire.
+Ta mission est de remplacer intégralement la direction artistique, la navigation et la couche de présentation par le nouveau système "Galerie Monographique Aérée" illustré par les 3 maquettes jointes, TOUT EN PRÉSERVANT mes données métiers existantes.
+
+
+Règles strictes avant de modifier le code :
+
+
+      * AUDIT INITIAL : Inspecte l'arborescence actuelle du projet (fichiers de données projets, assets images, infos CV/profil, liens GitHub/Live, stack React/Vite/Tailwind ou HTML/CSS).
+      * PRÉSERVATION DES DONNÉES : Ne supprime aucune de mes vraies réalisations, textes, images ou liens déjà présents dans le projet. Migre-les proprement dans le nouveau schéma de données (et complète avec mes 4 projets phares Ouest Dynamics, LIGN, Kloset, OD-01 si certains manquent).
+      * NETTOYAGE DU SYSTÈME SOLAIRE : Supprime complètement la scène 3D spatiale (canvas WebGL/Three.js des planètes, orbites, étoiles, contrôles de caméra orbitale, shaders spatiaux et effets glow/néon) ainsi que les imports/dépendances inutilisés pour obtenir un chargement quasi instantané.
+
+
+________________
+
+
+2. DIRECTION ARTISTIQUE & DESIGN TOKENS (ZÉRO DÉVIATION)
+Reproduis fidèlement l'esthétique des 3 images de référence jointes :
+
+
+Token / Élément
+	Valeur Spécifiée
+	Note d'Application
+	Fond Canvas (--bg-canvas)
+	#121212
+	Anthracite mat, zéro dégradé coloré, zéro néon.
+	Surface Tiroirs (--bg-surface)
+	#181818
+	Surface de premier niveau des panneaux.
+	Surface Élevée (--bg-elevated)
+	#1E1E1E
+	Accordéons et cartes secondaires internes.
+	Encre Principale
+	#F2F2F0
+	Titres, textes à fort contraste, éléments actifs.
+	Encre Secondaire
+	#A3A39E
+	Récits éditoriaux, descriptions.
+	Encre Discrète
+	#6E6E6A
+	Métadonnées, éléments passifs, labels d'index.
+	Bordures & Filets
+	1px solid rgba(242, 242, 240, 0.11)
+	Uniquement là où c'est structurel (tiroirs, lignes, cadres).
+	Règles Géométriques
+	border-radius: 0px / box-shadow: none
+	Angles droits stricts partout. Aucune carte encadrée dans la galerie.
+	Typographies (Google Fonts)
+	Inter (300, 400, 500)IBM Plex Mono (400, 500)
+	Inter pour les titres et récits.IBM Plex Mono en capitales (letter-spacing: 0.08em) pour les index, labels et boutons [ ... ].
+	
+
+________________
+
+
+3. ARCHITECTURE DES 3 VUES À IMPLÉMENTER
+A. En-tête fixe & Barre de filtres (Persistant)
+      * En haut à gauche : ENGINEERING ODYSSEY (IBM Plex Mono, 12px, uppercase) + sous-titre Carl Elie Aka — Systems, Cloud & Product Architecture (Inter 13px léger).
+      * En haut à droite : Bascule de vue [ GALERIE ] / [ INDEX ], filet vertical discret, puis [ PROFIL ] et [ CONTACT ].
+      * Sous l'en-tête : Ligne de filtres minimaliste par domaine (TOUT, SYSTEMS & AI, COMMERCE & LOGISTICS, PRODUCT & 3D) avec soulignement 1px sur l'état actif, et compteur à droite (SELECTED WORKS 2024—2026 (0X)).
+B. Vue 1 — Galerie Monographique Asymétrique (Référence : 01-Maquette-Galerie-Monographique.jpg)
+      * Grille 12 colonnes sur desktop (column-gap: 40px, row-gap: 110px), 1 colonne fluide sur mobile (< 960px).
+      * Placement asymétrique décalé des œuvres dans l'espace négatif (ex: projet 1 colonnes 1-6, projet 2 colonnes 8-12 avec margin-top: 96px, projet 3 colonnes 2-6, projet 4 colonnes 8-12 avec margin-top: 56px).
+      * Chaque projet affiche un aperçu visuel propre au ratio 16:10 sans cadre ni bordure (privilégier des captures d'interface/produit fini épurées plutôt que des schémas techniques denses) + une légende discrète en dessous : 01. Titre — Année à gauche et catégorie en monospace discret à droite.
+      * Micro-interaction signature : au survol d'un projet, tous les autres projets de la galerie s'estompent doucement (opacity: 0.36, transition 350ms cubic-bezier(0.22, 1, 0.36, 1)) et un discret badge [ INSPECTER ] apparaît dans l'angle inférieur droit du visuel survolé.
+C. Vue 2 — Index Typographique Suisse (Référence : 03-Maquette-Index-Typographique.jpg)
+      * Disposition 2 colonnes centrée verticalement.
+      * Colonne gauche : Liste verticale séparée par des filets 1px. Chaque ligne affiche 01 (mono) + Titre (Inter light 26-32px) à gauche et CATÉGORIE · ANNÉE à droite. Au survol, la ligne se décale de 14px vers la droite et passe en #F2F2F0.
+      * Colonne droite : Aperçu grand format 16:10 du projet survolé qui bascule instantanément, accompagné de sa légende monospace et de l'indication [ CLIQUER POUR OUVRIR LA MONOGRAPHIE ].
+D. Tiroir Latéral Monographie & Volet Technique à la Demande (Référence : 02-Maquette-Tiroir-Monographie.jpg)
+      * Au clic sur n'importe quel projet (depuis la Galerie ou l'Index), un tiroir latéral droit (width: min(680px, 100vw), fond #181818, bordure gauche 1px) glisse en 450ms sur un fond légèrement assombri et flouté (backdrop-filter: blur(4px)).
+      * Structure volontairement légère et accessible à tout visiteur (RH, client, fondateur) :
+      1. Barre haute : MONOGRAPHIE 0X / ANNÉE + bouton [ FERMER ].
+      2. Titre éditorial épuré + grand visuel 16:10.
+      3. Récit clair et concis en 2 phrases maximum (problème résolu + valeur produite, sans jargon).
+      4. Grille horizontale 3 colonnes encadrée de filets fins : RÔLE, CONTEXTE, STATUT.
+      5. Accordéon technique replié par défaut : barre pleine largeur #1E1E1E libellée [ + VOIR LES CHOIX TECHNIQUES ] / ARCHITECTURE & STACK. Au clic uniquement, elle se déplie pour révéler la stack technique en monospace, 3 points d'architecture concis et les boutons de liens ([ DÉPÔT GITHUB ], [ DÉMO LIVE ]).
+      6. Pied du tiroir : navigation directe ← Projet précédent et Projet suivant →.
+E. Tiroirs Utilitaires ([ PROFIL ] & [ CONTACT ])
+      * [ PROFIL ] : Présentation synthétique, 4 domaines d'intervention, formation & expériences clés, et bouton vers le contact.
+      * [ CONTACT ] : Email aceproworks@gmail.com avec bouton [ COPIER L'EMAIL ] (feedback [ COPIÉ ] pendant 2s) + liens directs Mail, GitHub et LinkedIn.
+
+
+________________
+
+
+4. DEEP-LINKING URL POUR INTÉGRATION CV (OBLIGATOIRE)
+Implémente la lecture automatique du hash URL (window.location.hash) au montage de l'application et sur l'événement hashchange :
+
+
+      * Ouvrir monsite.com/#lign ou monsite.com/#kloset doit ouvrir automatiquement le tiroir Monographie du projet correspondant dès le chargement.
+      * Ouvrir un projet met à jour l'URL avec #slug-du-projet (history.replaceState) ; fermer le tiroir nettoie le hash.
+
+
+________________
+
+
+5. ACCESSIBILITÉ & CRITÈRES D'ACCEPTATION (QA)
+Avant de considérer la migration terminée, vérifie :
+
+
+      1. Fermeture de tout tiroir avec la touche Escape ou clic sur le backdrop ; navigation ArrowLeft / ArrowRight dans une monographie ouverte.
+      2. Zéro débordement horizontal sur desktop (1440px), tablette (768px) et mobile (375px).
+      3. Zéro résidu visuel ou dépendance morte de l'ancien système solaire.
+      4. Contraste élevé et chargement instantané sans écran de préchargement (loader) bloquant.
+
+
+________________
+
+
+
+
+INSTRUCTION FINALE : Commence par lister les fichiers existants que tu vas conserver/migrer et ceux du système solaire que tu vas supprimer, puis applique la refactorisation complète.

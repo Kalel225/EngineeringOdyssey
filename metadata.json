@@ -1,6 +1,6 @@
 {
   "name": "Engineering Odyssey",
-  "description": "Poste de pilotage spatial interactif et cartographie orbitale 3D pour l'exploration de projets d'ingénierie logicielle.",
+  "description": "Monographie digitale et sélection de travaux en architecture logicielle, systèmes, cloud et conception produit par Carl Elie Aka (Kalel).",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

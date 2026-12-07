@@ -1,0 +1,108 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "theme": "engineering-odyssey-monograph-dark",
+  "color": {
+    "canvas": {
+      "value": "#121212",
+      "oklch": "oklch(18.2% 0 0)"
+    },
+    "surface": {
+      "value": "#181818",
+      "oklch": "oklch(20.9% 0 0)"
+    },
+    "elevated": {
+      "value": "#1E1E1E",
+      "oklch": "oklch(23.5% 0 0)"
+    },
+    "ink": {
+      "primary": {
+        "value": "#F2F2F0",
+        "oklch": "oklch(96.1% 0.003 106)"
+      },
+      "secondary": {
+        "value": "#A3A39E",
+        "oklch": "oklch(71.2% 0.006 106)"
+      },
+      "muted": {
+        "value": "#6E6E6A",
+        "oklch": "oklch(53.8% 0.005 106)"
+      }
+    },
+    "border": {
+      "hairline": {
+        "value": "rgba(242, 242, 240, 0.11)"
+      },
+      "strong": {
+        "value": "rgba(242, 242, 240, 0.28)"
+      }
+    },
+    "backdrop": {
+      "value": "rgba(8, 8, 8, 0.72)"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": {
+        "value": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+      },
+      "mono": {
+        "value": "'IBM Plex Mono', monospace"
+      }
+    },
+    "scale": {
+      "micro": {
+        "size": "10px",
+        "tracking": "0.10em",
+        "transform": "uppercase"
+      },
+      "nav": {
+        "size": "11px",
+        "tracking": "0.08em",
+        "transform": "uppercase"
+      },
+      "caption": {
+        "size": "14px",
+        "weight": 400,
+        "tracking": "-0.01em"
+      },
+      "body": {
+        "size": "16px",
+        "weight": 300,
+        "lineHeight": 1.7
+      },
+      "title": {
+        "size": "clamp(24px, 2.8vw, 34px)",
+        "weight": 300,
+        "tracking": "-0.02em"
+      }
+    }
+  },
+  "geometry": {
+    "borderRadius": {
+      "value": "0px"
+    },
+    "boxShadow": {
+      "value": "none"
+    },
+    "gridColumnsDesktop": {
+      "value": 12
+    },
+    "gridColumnGap": {
+      "value": "40px"
+    },
+    "gridRowGap": {
+      "value": "110px"
+    }
+  },
+  "motion": {
+    "easing": {
+      "value": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "hoverDimOpacity": {
+      "value": 0.36
+    },
+    "drawerDuration": {
+      "value": "450ms"
+    }
+  }
+}
